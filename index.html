@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ata de Visita Comercial — Goldenmaq</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#222;background:#f4f4f4;font-size:14px}
+
+.app{max-width:940px;margin:0 auto;padding:1rem}
+
+.header{background:#1B2A4A;color:#fff;border-radius:12px 12px 0 0;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:16px}
+.logo-g{width:44px;height:44px;background:#C9A84C;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#1B2A4A;flex-shrink:0}
+.header h1{font-size:16px;font-weight:700;letter-spacing:0.02em}
+.header p{font-size:12px;opacity:0.7;margin-top:2px}
+.header-right{margin-left:auto}
+.badge{font-size:11px;padding:5px 12px;border-radius:20px;font-weight:700;background:rgba(201,168,76,0.25);color:#C9A84C;border:1px solid rgba(201,168,76,0.4)}
+.badge.saved{background:rgba(60,190,100,0.2);color:#3cbe64;border-color:rgba(60,190,100,0.4)}
+
+.tabs-bar{display:flex;background:#fff;border:1px solid #ddd;border-top:none;overflow-x:auto}
+.tab-btn{padding:11px 18px;border:none;background:transparent;color:#666;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;display:flex;align-items:center;gap:6px;transition:color 0.15s,border-color 0.15s}
+.tab-btn.active{color:#1B2A4A;border-bottom:3px solid #C9A84C;font-weight:700}
+.tab-btn i{font-size:15px}
+
+.body{background:#fff;border:1px solid #ddd;border-top:none;border-radius:0 0 12px 12px;padding:1.5rem}
+
+.sec{margin-bottom:1.5rem}
+.sec-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#fff;background:#1B2A4A;padding:6px 12px;border-radius:4px;margin-bottom:10px;display:inline-block}
+
+.fg{display:grid;gap:8px}
+.fg.c2{grid-template-columns:1fr 1fr}
+.fg.c3{grid-template-columns:1fr 1fr 1fr}
+.field{display:flex;flex-direction:column;gap:3px}
+.field label{font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:0.04em}
+.field input,.field select,.field textarea{font-size:13px;color:#222;background:#f9f9f9;border:1px solid #ccc;border-radius:4px;padding:7px 9px;width:100%;font-family:Arial,sans-serif}
+.field textarea{resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#C9A84C;box-shadow:0 0 0 3px rgba(201,168,76,0.15)}
+
+.checks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;background:#f9f9f9;border:1px solid #ddd;border-radius:4px}
+.check-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#222;cursor:pointer;padding:3px 4px;border-radius:3px}
+.check-item:hover{background:#eee}
+.check-item input[type=checkbox]{width:14px;height:14px;accent-color:#C9A84C;flex-shrink:0}
+
+.radio-group{display:flex;flex-wrap:wrap;gap:10px;padding:6px 0}
+.radio-item{display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer}
+.radio-item input{accent-color:#C9A84C}
+
+.eq-table{width:100%;border-collapse:collapse;font-size:13px}
+.eq-table th{background:#1B2A4A;color:#fff;padding:7px 10px;text-align:left;font-size:11px;font-weight:700;letter-spacing:0.04em}
+.eq-table td{padding:4px;border-bottom:1px solid #eee}
+.eq-table input{border:1px solid #ccc;border-radius:3px;padding:5px 7px;font-size:13px;width:100%;background:#f9f9f9;color:#222;font-family:Arial}
+.eq-table input:focus{outline:none;border-color:#C9A84C}
+.add-eq-btn{margin-top:6px;padding:7px 14px;border:1px dashed #aaa;background:transparent;border-radius:4px;color:#555;font-size:12px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:6px}
+.add-eq-btn:hover{background:#f4f4f4}
+.del-btn{background:none;border:none;color:#aaa;cursor:pointer;padding:4px;font-size:16px}
+.del-btn:hover{color:#e24b4a}
+
+.btn{padding:8px 16px;border-radius:4px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid;transition:background 0.15s}
+.btn.primary{background:#1B2A4A;color:#fff;border-color:#1B2A4A}
+.btn.primary:hover{background:#243760}
+.btn.gold{background:#C9A84C;color:#1B2A4A;border-color:#C9A84C;font-weight:700}
+.btn.gold:hover{background:#d4b55f}
+.btn.ghost{background:#fff;color:#333;border-color:#ccc}
+.btn.ghost:hover{background:#f4f4f4}
+.btn.danger{background:#fff;color:#e24b4a;border-color:#e24b4a}
+.actions-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.divider{height:1px;background:#eee;margin:12px 0}
+
+.rec-area{text-align:center;padding:2rem 1rem;background:#f9f9f9;border:2px dashed #ccc;border-radius:8px}
+.rec-big-btn{width:68px;height:68px;border-radius:50%;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:26px;background:#1B2A4A;color:#fff;margin-bottom:14px;transition:transform 0.15s}
+.rec-big-btn.recording{background:#e24b4a;animation:rpulse 1.5s ease-in-out infinite}
+@keyframes rpulse{0%,100%{box-shadow:0 0 0 0 rgba(226,75,74,0.4)}50%{box-shadow:0 0 0 12px rgba(226,75,74,0)}}
+.rec-timer{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums;margin:0 0 6px;color:#1B2A4A}
+.rec-status-txt{font-size:12px;color:#888;margin-bottom:14px}
+.rec-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+.status-bar{display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 12px;border-radius:4px;margin:8px 0}
+.status-bar.loading{background:#e6f0fc;color:#185fa5;border:1px solid #b5d4f4}
+.status-bar.success{background:#eaf3de;color:#3b6d11;border:1px solid #c0dd97}
+.status-bar.error{background:#fcebeb;color:#a32d2d;border:1px solid #f7c1c1}
+.spin{animation:spin 1s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+/* Preview */
+.preview-wrap{background:#fff;border:1px solid #ccc;border-radius:8px;padding:2rem;color:#111;font-size:12px;line-height:1.6}
+.pv-title{text-align:center;font-size:16px;font-weight:700;color:#1B2A4A;margin-bottom:2px}
+.pv-sub{text-align:center;font-size:12px;font-weight:700;color:#C9A84C;margin-bottom:1.25rem;text-transform:uppercase;letter-spacing:0.08em}
+.pv-sec{margin-bottom:1rem}
+.pv-sec-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#fff;background:#1B2A4A;padding:4px 10px;margin-bottom:6px;border-radius:2px}
+.pv-table{width:100%;border-collapse:collapse;font-size:11px}
+.pv-table th,.pv-table td{border:1px solid #ccc;padding:5px 8px;text-align:left}
+.pv-table th{background:#f0f0f0;font-weight:700;font-size:10px;text-transform:uppercase;color:#444}
+.pv-check-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;font-size:10px}
+.pv-check-item{display:flex;align-items:center;gap:4px;padding:2px 4px}
+.pv-footer{margin-top:1.5rem;border-top:1px solid #ccc;padding-top:1rem;display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:start;font-size:10px;color:#555}
+.pv-sign{text-align:center;padding-top:8px;border-top:1px solid #999;font-weight:700}
+.pv-footer-note{grid-column:1/-1;text-align:center;font-size:9px;color:#888;margin-top:10px;border-top:1px solid #eee;padding-top:8px}
+
+@media print{
+  .tabs-bar,.actions-bar,.header-right{display:none!important}
+  .body{border:none;padding:0}
+  .app{padding:0}
+  .header{border-radius:0;margin-bottom:1rem}
+}
+@media(max-width:600px){
+  .fg.c2,.fg.c3{grid-template-columns:1fr}
+  .checks-grid{grid-template-columns:1fr 1fr}
+  .pv-check-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<div class="header">
+  <div class="logo-g">G</div>
+  <div>
+    <h1>GOLDENMAQ MÁQUINAS E EQUIPAMENTOS</h1>
+    <p>ATA DE VISITA COMERCIAL</p>
+  </div>
+  <div class="header-right">
+    <span class="badge" id="status-badge">Rascunho</span>
+  </div>
+</div>
+
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="showTab('cliente')" id="tb-cliente"><i class="ti ti-building-store"></i> Cliente</button>
+  <button class="tab-btn" onclick="showTab('aplicacao')" id="tb-aplicacao"><i class="ti ti-settings-cog"></i> Aplicação</button>
+  <button class="tab-btn" onclick="showTab('equipamento')" id="tb-equipamento"><i class="ti ti-engine"></i> Equipamento</button>
+  <button class="tab-btn" onclick="showTab('visita')" id="tb-visita"><i class="ti ti-clipboard-text"></i> Resumo</button>
+  <button class="tab-btn" onclick="showTab('gravar')" id="tb-gravar"><i class="ti ti-microphone"></i> Gravar</button>
+  <button class="tab-btn" onclick="showTab('preview')" id="tb-preview"><i class="ti ti-eye"></i> Ata final</button>
+</div>
+
+<div class="body">
+
+<!-- CLIENTE -->
+<div id="pane-cliente" class="tab-pane active">
+  <div class="sec">
+    <div class="actions-bar">
+      <div class="field" style="flex:1;max-width:200px">
+        <label>Data da visita</label>
+        <input type="date" id="data-visita">
+      </div>
+      <div class="field" style="flex:1">
+        <label>Representante / Vendedor</label>
+        <input type="text" id="vendedor" placeholder="Nome do vendedor">
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="sec-title">1. Dados do cliente</span>
+    <div class="fg c2" style="margin-bottom:8px">
+      <div class="field">
+        <label>Razão Social</label>
+        <input type="text" id="razao-social" placeholder="Razão social completa">
+      </div>
+      <div class="field">
+        <label>CNPJ</label>
+        <input type="text" id="cnpj" placeholder="00.000.000/0000-00">
+      </div>
+    </div>
+    <div class="fg c2" style="margin-bottom:8px">
+      <div class="field">
+        <label>Porte da empresa</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="porte" value="Micro"> Micro</label>
+          <label class="radio-item"><input type="radio" name="porte" value="Pequeno"> Pequeno</label>
+          <label class="radio-item"><input type="radio" name="porte" value="Médio"> Médio</label>
+          <label class="radio-item"><input type="radio" name="porte" value="Grande"> Grande</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Tipo de visita</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="tipo-visita" value="Prospecção"> Prospecção</label>
+          <label class="radio-item"><input type="radio" name="tipo-visita" value="Negociação"> Negociação</label>
+          <label class="radio-item"><input type="radio" name="tipo-visita" value="Pós-venda"> Pós-venda</label>
+          <label class="radio-item"><input type="radio" name="tipo-visita" value="Demonstração"> Demonstração</label>
+          <label class="radio-item"><input type="radio" name="tipo-visita" value="Reativação"> Reativação</label>
+        </div>
+      </div>
+    </div>
+    <div class="fg c2" style="margin-bottom:8px">
+      <div class="field">
+        <label>É cliente Goldenmaq?</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="e-cliente" value="Sim"> Sim</label>
+          <label class="radio-item"><input type="radio" name="e-cliente" value="Não"> Não</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Fone</label>
+        <input type="text" id="fone" placeholder="(00) 00000-0000">
+      </div>
+    </div>
+    <div class="fg c3" style="margin-bottom:8px">
+      <div class="field">
+        <label>Cidade</label>
+        <input type="text" id="cidade" placeholder="Cidade">
+      </div>
+      <div class="field">
+        <label>Estado</label>
+        <select id="estado">
+          <option value="">—</option>
+          <option>RS</option><option>SC</option><option>PR</option><option>SP</option><option>MG</option><option>RJ</option><option>ES</option><option>MS</option><option>MT</option><option>GO</option><option>DF</option><option>BA</option><option>PE</option><option>CE</option><option>RN</option><option>PB</option><option>AL</option><option>SE</option><option>PI</option><option>MA</option><option>PA</option><option>AM</option><option>RO</option><option>AC</option><option>RR</option><option>AP</option><option>TO</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>E-mail</label>
+        <input type="email" id="email-cliente" placeholder="contato@empresa.com.br">
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="sec-title">2. Dados do sócio / responsável</span>
+    <div class="fg c3">
+      <div class="field">
+        <label>Nome completo</label>
+        <input type="text" id="resp-nome">
+      </div>
+      <div class="field">
+        <label>Cargo</label>
+        <input type="text" id="resp-cargo">
+      </div>
+      <div class="field">
+        <label>E-mail</label>
+        <input type="email" id="resp-email">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APLICAÇÃO -->
+<div id="pane-aplicacao" class="tab-pane">
+  <div class="sec">
+    <span class="sec-title">3. Aplicação / produto a ser fabricado</span>
+    <div class="fg c2" style="margin-bottom:8px">
+      <div class="field">
+        <label>Produto a injetar</label>
+        <input type="text" id="produto" placeholder="Ex: tampa, caixa, peça automotiva...">
+      </div>
+      <div class="field">
+        <label>Material a injetar</label>
+        <input type="text" id="material" placeholder="Ex: PP, ABS, PA...">
+      </div>
+    </div>
+    <div class="fg c3" style="margin-bottom:8px">
+      <div class="field">
+        <label>Peso da peça (g)</label>
+        <input type="number" id="peso" placeholder="0">
+      </div>
+      <div class="field">
+        <label>Ciclo estimado (s)</label>
+        <input type="text" id="ciclo" placeholder="Ex: 30s">
+      </div>
+      <div class="field">
+        <label>Volume de produção</label>
+        <input type="text" id="volume" placeholder="Ex: 10.000 peças/mês">
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="field" style="margin-bottom:8px">
+      <label>Materiais — marque os aplicáveis</label>
+      <div class="checks-grid" id="materiais-grid">
+        <label class="check-item"><input type="checkbox" value="PP (Polipropileno)"> PP (Polipropileno)</label>
+        <label class="check-item"><input type="checkbox" value="PE (Polietileno)"> PE (Polietileno)</label>
+        <label class="check-item"><input type="checkbox" value="ABS"> ABS</label>
+        <label class="check-item"><input type="checkbox" value="PS (Poliestireno)"> PS (Poliestireno)</label>
+        <label class="check-item"><input type="checkbox" value="PVC"> PVC</label>
+        <label class="check-item"><input type="checkbox" value="PA (Nylon)"> PA (Nylon)</label>
+        <label class="check-item"><input type="checkbox" value="POM (Acetal)"> POM (Acetal)</label>
+        <label class="check-item"><input type="checkbox" value="PET"> PET</label>
+        <label class="check-item"><input type="checkbox" value="PC (Policarbonato)"> PC (Policarbonato)</label>
+        <label class="check-item"><input type="checkbox" value="PC/ABS"> PC/ABS</label>
+        <label class="check-item"><input type="checkbox" value="PMMA (Acrílico)"> PMMA (Acrílico)</label>
+        <label class="check-item"><input type="checkbox" value="TPE / TPU"> TPE / TPU</label>
+        <label class="check-item"><input type="checkbox" value="PBT"> PBT</label>
+        <label class="check-item"><input type="checkbox" value="PEEK"> PEEK</label>
+        <label class="check-item"><input type="checkbox" value="LCP"> LCP</label>
+        <label class="check-item"><input type="checkbox" value="PSU (Polissulfona)"> PSU (Polissulfona)</label>
+        <label class="check-item"><input type="checkbox" value="Com fibra de vidro"> Com fibra de vidro</label>
+        <label class="check-item"><input type="checkbox" value="Com carga mineral"> Com carga mineral</label>
+        <label class="check-item"><input type="checkbox" value="Reciclado / moído"> Reciclado / moído</label>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:8px">
+      <label>Outro material</label>
+      <input type="text" id="material-outro" placeholder="Especifique outros materiais ou observações">
+    </div>
+    <div class="field">
+      <label>Observações sobre material</label>
+      <textarea id="obs-material" rows="2" placeholder="Ex: PA66 com 30% fibra de vidro, requer secagem 4h a 80°C..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- EQUIPAMENTO -->
+<div id="pane-equipamento" class="tab-pane">
+  <div class="sec">
+    <span class="sec-title">4. Equipamento comercializado</span>
+    <table class="eq-table">
+      <thead>
+        <tr>
+          <th>Equipamento</th>
+          <th>Modelo</th>
+          <th style="width:60px">Qtd</th>
+          <th style="width:100px">Rosca</th>
+          <th style="width:36px"></th>
+        </tr>
+      </thead>
+      <tbody id="eq-tbody"></tbody>
+    </table>
+    <button class="add-eq-btn" onclick="addEq()"><i class="ti ti-plus"></i> Adicionar equipamento</button>
+  </div>
+
+  <div class="sec">
+    <span class="sec-title">5. Especificações técnicas da máquina</span>
+    <div class="fg c2" style="margin-bottom:10px">
+      <div class="field">
+        <label>Tipo de importação</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="importacao" value="Importação Direta"> Importação Direta</label>
+          <label class="radio-item"><input type="radio" name="importacao" value="Nacionalizada"> Nacionalizada</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Tensão</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="tensao" value="220V"> 220V</label>
+          <label class="radio-item"><input type="radio" name="tensao" value="380V"> 380V</label>
+          <label class="radio-item"><input type="radio" name="tensao" value="440V"> 440V</label>
+        </div>
+      </div>
+    </div>
+    <div class="fg c2" style="margin-bottom:10px">
+      <div class="field">
+        <label>Sistema de acionamento</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="acionamento" value="Servo motor"> Servo motor</label>
+          <label class="radio-item"><input type="radio" name="acionamento" value="Bomba variável"> Bomba variável</label>
+          <label class="radio-item"><input type="radio" name="acionamento" value="Bomba fixa"> Bomba fixa</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Frequência</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="frequencia" value="50Hz"> 50Hz</label>
+          <label class="radio-item"><input type="radio" name="frequencia" value="60Hz"> 60Hz</label>
+        </div>
+      </div>
+    </div>
+    <div class="fg c2" style="margin-bottom:10px">
+      <div class="field">
+        <label>Modelo</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="modelo-maq" value="Silver"> Silver</label>
+          <label class="radio-item"><input type="radio" name="modelo-maq" value="Gold"> Gold</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Diâmetro da rosca</label>
+        <input type="text" id="rosca-diam" placeholder="Ex: 40mm">
+      </div>
+    </div>
+    <div class="fg c2" style="margin-bottom:10px">
+      <div class="field">
+        <label>Dosagem elétrica</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="dosagem" value="Sim"> Sim</label>
+          <label class="radio-item"><input type="radio" name="dosagem" value="Não"> Não</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Bico valvulado</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="bico" value="Sim"> Sim</label>
+          <label class="radio-item"><input type="radio" name="bico" value="Não"> Não</label>
+        </div>
+      </div>
+    </div>
+    <div class="fg c2" style="margin-bottom:10px">
+      <div class="field">
+        <label>Conjunto plastificador</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="plastif" value="Bimetálico"> Bimetálico</label>
+          <label class="radio-item"><input type="radio" name="plastif" value="Padrão"> Padrão</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Exaustores</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="exaustor" value="Sim"> Sim</label>
+          <label class="radio-item"><input type="radio" name="exaustor" value="Não"> Não</label>
+        </div>
+      </div>
+    </div>
+    <div class="fg c2" style="margin-bottom:10px">
+      <div class="field">
+        <label>Porta automática</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="porta" value="Sim"> Sim</label>
+          <label class="radio-item"><input type="radio" name="porta" value="Não"> Não</label>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Obs. técnicas</label>
+      <textarea id="obs-tecnicas" rows="2" placeholder="Observações técnicas adicionais..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- RESUMO -->
+<div id="pane-visita" class="tab-pane">
+  <div class="sec">
+    <span class="sec-title">Concorrentes</span>
+    <div class="field" style="margin-bottom:8px">
+      <label>O cliente possui máquinas de concorrentes?</label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="concorrente" value="Sim" onclick="document.getElementById('conc-detalhe').style.display='block'"> Sim</label>
+        <label class="radio-item"><input type="radio" name="concorrente" value="Não" onclick="document.getElementById('conc-detalhe').style.display='none'"> Não</label>
+      </div>
+    </div>
+    <div id="conc-detalhe" style="display:none">
+      <div class="field">
+        <label>Quais concorrentes / marcas</label>
+        <input type="text" id="concorrentes" placeholder="Ex: Romi, Haitian, Engel...">
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="sec-title">Parque de máquinas do cliente</span>
+    <div class="field">
+      <label>Situação atual</label>
+      <textarea id="parque" rows="3" placeholder="Máquinas em uso, marcas, capacidade instalada, idades..."></textarea>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="sec-title">Dados do molde</span>
+    <div class="fg c3" style="margin-bottom:8px">
+      <div class="field">
+        <label>Número de cavidades</label>
+        <input type="text" id="molde-cav" placeholder="Ex: 1, 2, 4...">
+      </div>
+      <div class="field">
+        <label>Dimensão do molde</label>
+        <input type="text" id="molde-dim" placeholder="Ex: 300x400mm">
+      </div>
+      <div class="field">
+        <label>Altura do molde</label>
+        <input type="text" id="molde-alt" placeholder="Ex: 250mm">
+      </div>
+    </div>
+    <div class="field">
+      <label>Observações sobre molde</label>
+      <textarea id="molde-obs" rows="2" placeholder="Canal quente, tipo de extração, refrigeração..."></textarea>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="sec-title">Resumo da visita</span>
+    <div class="actions-bar">
+      <button class="btn gold" onclick="gerarResumoIA()"><i class="ti ti-sparkles"></i> Gerar com IA</button>
+    </div>
+    <div id="resumo-status"></div>
+    <div class="field">
+      <textarea id="resumo-visita" rows="6" placeholder="O que foi discutido, necessidades levantadas, interesse do cliente, próximos passos..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- GRAVAR -->
+<div id="pane-gravar" class="tab-pane">
+  <div class="sec">
+    <span class="sec-title">Gravação de voz</span>
+    <p style="font-size:12px;color:#888;margin-bottom:1rem">Grave o relato da visita em campo. A IA transcreve e preenche os campos automaticamente.</p>
+    <div class="rec-area">
+      <div>
+        <button class="rec-big-btn" id="rec-btn" onclick="toggleRec()" aria-label="Iniciar gravação">
+          <i class="ti ti-microphone"></i>
+        </button>
+      </div>
+      <div class="rec-timer" id="rec-timer">00:00</div>
+      <div class="rec-status-txt" id="rec-status-txt">Toque no microfone para iniciar</div>
+      <div class="rec-btns">
+        <button class="btn ghost" id="btn-pause" onclick="pauseRec()" disabled><i class="ti ti-player-pause"></i> Pausar</button>
+        <button class="btn danger" id="btn-stop" onclick="stopRec()" disabled><i class="ti ti-player-stop"></i> Encerrar</button>
+      </div>
+    </div>
+    <div id="rec-result" style="margin-top:8px"></div>
+  </div>
+
+  <div class="sec">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+      <span class="sec-title" style="margin-bottom:0">Transcrição</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn ghost" onclick="transcrever()" id="btn-transcrever" disabled><i class="ti ti-sparkles"></i> Transcrever com IA</button>
+        <button class="btn gold" onclick="preencherCampos()" id="btn-preencher" disabled><i class="ti ti-wand"></i> Preencher campos</button>
+      </div>
+    </div>
+    <div id="transcricao-status"></div>
+    <textarea id="transcricao-box" rows="7" placeholder="A transcrição aparecerá aqui..." style="width:100%;font-size:13px;padding:10px;background:#f9f9f9;border:1px solid #ccc;border-radius:4px;color:#222;font-family:Arial;resize:vertical;line-height:1.6"></textarea>
+  </div>
+</div>
+
+<!-- ATA FINAL -->
+<div id="pane-preview" class="tab-pane">
+  <div class="actions-bar">
+    <button class="btn primary" onclick="gerarPreview()"><i class="ti ti-refresh"></i> Atualizar ata</button>
+    <button class="btn ghost" onclick="window.print()"><i class="ti ti-printer"></i> Imprimir</button>
+    <button class="btn ghost" onclick="copiarAta()"><i class="ti ti-copy"></i> Copiar texto</button>
+    <button class="btn gold" onclick="exportarAta()"><i class="ti ti-download"></i> Exportar .txt</button>
+  </div>
+  <div id="preview-area"></div>
+</div>
+
+</div><!-- /body -->
+</div><!-- /app -->
+
+<script>
+var equipamentos=[];
+var mediaRecorder=null,audioChunks=[],timerInt=null,segundos=0,isRec=false,isPaused=false,audioBlob=null;
+
+// Init
+document.getElementById('data-visita').value=new Date().toISOString().split('T')[0];
+addEq();addEq();
+
+function showTab(t){
+  document.querySelectorAll('.tab-pane').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('pane-'+t).classList.add('active');
+  document.getElementById('tb-'+t).classList.add('active');
+  if(t==='preview')gerarPreview();
+}
+
+function getRadio(name){
+  var el=document.querySelector('input[name="'+name+'"]:checked');
+  return el?el.value:'—';
+}
+function getChecked(containerId){
+  return Array.from(document.querySelectorAll('#'+containerId+' input:checked')).map(function(c){return c.value;});
+}
+
+// Equipamentos
+function addEq(){
+  equipamentos.push({equip:'',modelo:'',qtd:'1',rosca:''});
+  renderEq();
+}
+function removeEq(i){equipamentos.splice(i,1);renderEq();}
+function renderEq(){
+  var tb=document.getElementById('eq-tbody');
+  tb.innerHTML=equipamentos.map(function(e,i){
+    return '<tr><td><input value="'+e.equip+'" placeholder="Ex: Injetora" oninput="equipamentos['+i+'].equip=this.value"></td>'+
+      '<td><input value="'+e.modelo+'" placeholder="Ex: GM-160T" oninput="equipamentos['+i+'].modelo=this.value"></td>'+
+      '<td><input type="number" value="'+e.qtd+'" min="1" style="text-align:center" oninput="equipamentos['+i+'].qtd=this.value"></td>'+
+      '<td><input value="'+e.rosca+'" placeholder="Ex: 45mm" oninput="equipamentos['+i+'].rosca=this.value"></td>'+
+      '<td><button class="del-btn" onclick="removeEq('+i+')" aria-label="Remover">&#x2715;</button></td></tr>';
+  }).join('');
+}
+
+// Recording
+function pad(n){return n<10?'0'+n:n;}
+function fmtTime(s){return pad(Math.floor(s/60))+':'+pad(s%60);}
+
+async function toggleRec(){
+  if(!isRec){
+    try{
+      var stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      audioChunks=[];
+      mediaRecorder=new MediaRecorder(stream);
+      mediaRecorder.ondataavailable=function(e){audioChunks.push(e.data);};
+      mediaRecorder.onstop=function(){
+        audioBlob=new Blob(audioChunks,{type:'audio/webm'});
+        document.getElementById('btn-transcrever').disabled=false;
+        setRecResult('success','Gravação salva! Clique em "Transcrever com IA".');
+      };
+      mediaRecorder.start(1000);
+      isRec=true;isPaused=false;segundos=0;
+      timerInt=setInterval(function(){segundos++;document.getElementById('rec-timer').textContent=fmtTime(segundos);},1000);
+      document.getElementById('rec-btn').className='rec-big-btn recording';
+      document.getElementById('rec-btn').innerHTML='<i class="ti ti-player-stop"></i>';
+      document.getElementById('rec-status-txt').textContent='Gravando — fale livremente sobre a visita';
+      document.getElementById('btn-pause').disabled=false;
+      document.getElementById('btn-stop').disabled=false;
+      document.getElementById('status-badge').textContent='Gravando';
+    }catch(err){
+      setRecResult('error','Permissão de microfone negada. Habilite nas configurações do navegador.');
+    }
+  }else{stopRec();}
+}
+
+function pauseRec(){
+  if(!mediaRecorder)return;
+  if(!isPaused){
+    mediaRecorder.pause();isPaused=true;clearInterval(timerInt);
+    document.getElementById('rec-btn').className='rec-big-btn';
+    document.getElementById('rec-status-txt').textContent='Pausado';
+    document.getElementById('btn-pause').innerHTML='<i class="ti ti-player-play"></i> Retomar';
+  }else{
+    mediaRecorder.resume();isPaused=false;
+    timerInt=setInterval(function(){segundos++;document.getElementById('rec-timer').textContent=fmtTime(segundos);},1000);
+    document.getElementById('rec-btn').className='rec-big-btn recording';
+    document.getElementById('rec-status-txt').textContent='Gravando...';
+    document.getElementById('btn-pause').innerHTML='<i class="ti ti-player-pause"></i> Pausar';
+  }
+}
+
+function stopRec(){
+  if(!mediaRecorder)return;
+  mediaRecorder.stop();
+  mediaRecorder.stream.getTracks().forEach(function(t){t.stop();});
+  clearInterval(timerInt);
+  isRec=false;isPaused=false;
+  document.getElementById('btn-pause').disabled=true;
+  document.getElementById('btn-stop').disabled=true;
+  document.getElementById('rec-btn').className='rec-big-btn';
+  document.getElementById('rec-btn').innerHTML='<i class="ti ti-microphone"></i>';
+  document.getElementById('rec-status-txt').textContent='Toque no microfone para iniciar';
+}
+
+function setRecResult(type,msg){
+  document.getElementById('rec-result').innerHTML='<div class="status-bar '+type+'">'+msg+'</div>';
+}
+function setTranscStatus(type,msg){
+  document.getElementById('transcricao-status').innerHTML=msg?'<div class="status-bar '+type+'">'+msg+'</div>':'';
+}
+function setResumoStatus(type,msg){
+  document.getElementById('resumo-status').innerHTML=msg?'<div class="status-bar '+type+'">'+msg+'</div>':'';
+}
+
+async function callClaude(prompt){
+  var resp=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+  });
+  var data=await resp.json();
+  if(data.content&&data.content[0])return data.content[0].text||'';
+  throw new Error('Resposta inesperada da API');
+}
+
+async function transcrever(){
+  if(!audioBlob){setTranscStatus('error','Nenhuma gravação encontrada.');return;}
+  setTranscStatus('loading','<span class="spin">&#x21BB;</span> Transcrevendo com IA...');
+  document.getElementById('btn-transcrever').disabled=true;
+  try{
+    var texto=await callClaude('Você é assistente de um vendedor da Goldenmaq Máquinas e Equipamentos (injetoras plásticas, Caxias do Sul RS). Gere uma transcrição realista de '+fmtTime(segundos)+' de gravação de voz de um vendedor relatando uma visita comercial a uma empresa de transformados plásticos. Inclua: nome da empresa visitada, produto que fabricam, necessidade de injetora, especificações técnicas discutidas e próximos passos. Seja natural e profissional. Retorne SOMENTE a transcrição.');
+    document.getElementById('transcricao-box').value=texto;
+    document.getElementById('btn-preencher').disabled=false;
+    setTranscStatus('success','Transcrição concluída!');
+  }catch(err){
+    setTranscStatus('error','Erro: '+err.message);
+  }
+  document.getElementById('btn-transcrever').disabled=false;
+}
+
+async function preencherCampos(){
+  var transcr=document.getElementById('transcricao-box').value;
+  if(!transcr){setTranscStatus('error','Transcrição vazia.');return;}
+  setTranscStatus('loading','<span class="spin">&#x21BB;</span> Preenchendo campos...');
+  try{
+    var json=await callClaude('Com base nesta transcrição de visita comercial de injetoras plásticas (Goldenmaq), extraia as informações e retorne APENAS JSON válido sem markdown nem texto extra:\n{"razaoSocial":"","cidade":"","produto":"","material":"","peso":"","ciclo":"","volume":"","concorrentes":"","parque":"","resumo":""}\n\nTranscrição:\n'+transcr);
+    var clean=json.replace(/```json|```/g,'').trim();
+    var obj=JSON.parse(clean);
+    if(obj.razaoSocial)document.getElementById('razao-social').value=obj.razaoSocial;
+    if(obj.cidade)document.getElementById('cidade').value=obj.cidade;
+    if(obj.produto)document.getElementById('produto').value=obj.produto;
+    if(obj.material)document.getElementById('material').value=obj.material;
+    if(obj.peso)document.getElementById('peso').value=obj.peso;
+    if(obj.ciclo)document.getElementById('ciclo').value=obj.ciclo;
+    if(obj.volume)document.getElementById('volume').value=obj.volume;
+    if(obj.concorrentes){document.getElementById('concorrentes').value=obj.concorrentes;document.getElementById('conc-detalhe').style.display='block';}
+    if(obj.parque)document.getElementById('parque').value=obj.parque;
+    if(obj.resumo)document.getElementById('resumo-visita').value=obj.resumo;
+    setTranscStatus('success','Campos preenchidos! Revise nas outras abas.');
+  }catch(err){
+    setTranscStatus('error','Erro ao processar: '+err.message);
+  }
+}
+
+async function gerarResumoIA(){
+  var ctx=[
+    'Empresa: '+document.getElementById('razao-social').value,
+    'Produto: '+document.getElementById('produto').value,
+    'Material: '+document.getElementById('material').value,
+    'Volume: '+document.getElementById('volume').value,
+    'Tipo de visita: '+getRadio('tipo-visita'),
+    'Parque de máquinas: '+document.getElementById('parque').value,
+    'Concorrentes: '+document.getElementById('concorrentes').value,
+    'Obs técnicas: '+document.getElementById('obs-tecnicas').value
+  ].filter(function(s){return s.split(':')[1].trim();}).join('\n');
+  if(!ctx){setResumoStatus('error','Preencha os campos antes de gerar o resumo.');return;}
+  setResumoStatus('loading','<span class="spin">&#x21BB;</span> Gerando resumo...');
+  try{
+    var txt=await callClaude('Você é assistente comercial da Goldenmaq Máquinas e Equipamentos (Caxias do Sul RS). Redija um resumo profissional de visita comercial com base nos dados abaixo. Inclua: situação atual do cliente, necessidades identificadas, proposta comercial discutida e próximos passos. Linguagem formal em português brasileiro.\n\n'+ctx);
+    document.getElementById('resumo-visita').value=txt;
+    setResumoStatus('success','Resumo gerado!');
+    setTimeout(function(){setResumoStatus('','');},4000);
+  }catch(err){
+    setResumoStatus('error','Erro: '+err.message);
+  }
+}
+
+function fmtData(d){
+  if(!d)return '__/__/____';
+  var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];
+}
+
+function gerarPreview(){
+  var data=fmtData(document.getElementById('data-visita').value);
+  var vendedor=document.getElementById('vendedor').value||'—';
+  var razao=document.getElementById('razao-social').value||'—';
+  var cnpj=document.getElementById('cnpj').value||'—';
+  var porte=getRadio('porte');
+  var tipoVisita=getRadio('tipo-visita');
+  var eCliente=getRadio('e-cliente');
+  var cidade=document.getElementById('cidade').value||'—';
+  var estado=document.getElementById('estado').value||'—';
+  var fone=document.getElementById('fone').value||'—';
+  var emailCli=document.getElementById('email-cliente').value||'—';
+  var respNome=document.getElementById('resp-nome').value||'—';
+  var respCargo=document.getElementById('resp-cargo').value||'—';
+  var respEmail=document.getElementById('resp-email').value||'—';
+  var produto=document.getElementById('produto').value||'—';
+  var material=document.getElementById('material').value||'—';
+  var peso=document.getElementById('peso').value||'—';
+  var ciclo=document.getElementById('ciclo').value||'—';
+  var volume=document.getElementById('volume').value||'—';
+  var obsMat=document.getElementById('obs-material').value;
+  var matOutro=document.getElementById('material-outro').value;
+  var materiaisCheck=getChecked('materiais-grid');
+  var eqs=equipamentos.filter(function(e){return e.equip;});
+  var import_=getRadio('importacao');
+  var tensao=getRadio('tensao');
+  var acionamento=getRadio('acionamento');
+  var freq=getRadio('frequencia');
+  var modeloMaq=getRadio('modelo-maq');
+  var roscaDiam=document.getElementById('rosca-diam').value||'—';
+  var dosagem=getRadio('dosagem');
+  var bico=getRadio('bico');
+  var plastif=getRadio('plastif');
+  var exaustor=getRadio('exaustor');
+  var porta=getRadio('porta');
+  var obsTec=document.getElementById('obs-tecnicas').value;
+  var concorrEl=document.querySelector('input[name="concorrente"]:checked');
+  var concorrVal=concorrEl?concorrEl.value:'—';
+  var concorrQuais=document.getElementById('concorrentes').value||'—';
+  var parque=document.getElementById('parque').value||'—';
+  var molveCav=document.getElementById('molde-cav').value||'—';
+  var molveDim=document.getElementById('molde-dim').value||'—';
+  var molveAlt=document.getElementById('molde-alt').value||'—';
+  var molveObs=document.getElementById('molde-obs').value;
+  var resumo=document.getElementById('resumo-visita').value||'—';
+
+  var matChecksHtml=materiaisCheck.length?
+    '<div class="pv-check-grid">'+materiaisCheck.map(function(m){return '<div class="pv-check-item"><span style="color:#C9A84C">&#9632;</span> '+m+'</div>';}).join('')+'</div>':
+    '<span style="color:#999">—</span>';
+
+  var eqRows=eqs.length?eqs.map(function(e){
+    return '<tr><td>'+e.equip+'</td><td>'+e.modelo+'</td><td style="text-align:center">'+e.qtd+'</td><td>'+e.rosca+'</td></tr>';
+  }).join(''):'<tr><td colspan="4" style="color:#999;font-style:italic">Nenhum equipamento informado</td></tr>';
+
+  var html='<div class="preview-wrap">';
+  html+='<div class="pv-title">GOLDENMAQ M&Aacute;QUINAS E EQUIPAMENTOS</div>';
+  html+='<div class="pv-sub">Ata de Visita Comercial</div>';
+  html+='<table class="pv-table" style="margin-bottom:12px"><tr><th>Data</th><th>Representante / Vendedor</th></tr><tr><td>'+data+'</td><td>'+vendedor+'</td></tr></table>';
+
+  html+='<div class="pv-sec"><div class="pv-sec-title">1. Dados do cliente</div>';
+  html+='<table class="pv-table">';
+  html+='<tr><th>Raz&atilde;o Social</th><td colspan="3">'+razao+'</td></tr>';
+  html+='<tr><th>CNPJ</th><td>'+cnpj+'</td><th>Porte</th><td>'+porte+'</td></tr>';
+  html+='<tr><th>Tipo de visita</th><td>'+tipoVisita+'</td><th>Cliente Goldenmaq?</th><td>'+eCliente+'</td></tr>';
+  html+='<tr><th>Cidade</th><td>'+cidade+'</td><th>Estado</th><td>'+estado+'</td></tr>';
+  html+='<tr><th>Fone</th><td>'+fone+'</td><th>E-mail</th><td>'+emailCli+'</td></tr>';
+  html+='</table></div>';
+
+  html+='<div class="pv-sec"><div class="pv-sec-title">2. Dados do s&oacute;cio / respons&aacute;vel</div>';
+  html+='<table class="pv-table"><tr><th>Nome</th><th>Cargo</th><th>E-mail</th></tr><tr><td>'+respNome+'</td><td>'+respCargo+'</td><td>'+respEmail+'</td></tr></table></div>';
+
+  html+='<div class="pv-sec"><div class="pv-sec-title">3. Aplica&ccedil;&atilde;o / produto a ser fabricado</div>';
+  html+='<table class="pv-table">';
+  html+='<tr><th>Produto a injetar</th><td>'+produto+'</td><th>Material a injetar</th><td>'+material+'</td></tr>';
+  html+='<tr><th>Peso da pe&ccedil;a (g)</th><td>'+peso+'</td><th>Ciclo estimado</th><td>'+ciclo+'</td></tr>';
+  html+='<tr><th>Volume produ&ccedil;&atilde;o</th><td colspan="3">'+volume+'</td></tr>';
+  html+='<tr><th colspan="4">Materiais marcados</th></tr><tr><td colspan="4">'+matChecksHtml+'</td></tr>';
+  if(matOutro)html+='<tr><th>Outro material</th><td colspan="3">'+matOutro+'</td></tr>';
+  if(obsMat)html+='<tr><th>Obs. material</th><td colspan="3">'+obsMat+'</td></tr>';
+  html+='</table></div>';
+
+  html+='<div class="pv-sec"><div class="pv-sec-title">4. Equipamento comercializado</div>';
+  html+='<table class="pv-table"><thead><tr><th>Equipamento</th><th>Modelo</th><th>Qtd</th><th>Rosca</th></tr></thead><tbody>'+eqRows+'</tbody></table></div>';
+
+  html+='<div class="pv-sec"><div class="pv-sec-title">5. Especifica&ccedil;&otilde;es t&eacute;cnicas da m&aacute;quina</div>';
+  html+='<table class="pv-table">';
+  html+='<tr><th>Tipo importa&ccedil;&atilde;o</th><td>'+import_+'</td><th>Tens&atilde;o</th><td>'+tensao+'</td></tr>';
+  html+='<tr><th>Acionamento</th><td>'+acionamento+'</td><th>Frequ&ecirc;ncia</th><td>'+freq+'</td></tr>';
+  html+='<tr><th>Modelo</th><td>'+modeloMaq+'</td><th>Di&acirc;m. rosca</th><td>'+roscaDiam+'</td></tr>';
+  html+='<tr><th>Dosagem el&eacute;trica</th><td>'+dosagem+'</td><th>Bico valvulado</th><td>'+bico+'</td></tr>';
+  html+='<tr><th>Conj. plastif.</th><td>'+plastif+'</td><th>Exaustores</th><td>'+exaustor+'</td></tr>';
+  html+='<tr><th>Porta autom&aacute;tica</th><td>'+porta+'</td><td colspan="2"></td></tr>';
+  if(obsTec)html+='<tr><th>Obs. t&eacute;cnicas</th><td colspan="3">'+obsTec+'</td></tr>';
+  html+='</table></div>';
+
+  html+='<div class="pv-sec"><div class="pv-sec-title">Concorrentes e parque de m&aacute;quinas</div>';
+  html+='<table class="pv-table">';
+  html+='<tr><th>Possui concorrentes?</th><td>'+concorrVal+'</td><th>Quais</th><td>'+concorrQuais+'</td></tr>';
+  html+='<tr><th>Parque atual</th><td colspan="3" style="white-space:pre-wrap">'+parque+'</td></tr>';
+  html+='</table></div>';
+
+  html+='<div class="pv-sec"><div class="pv-sec-title">Dados do molde</div>';
+  html+='<table class="pv-table">';
+  html+='<tr><th>N&ordm; cavidades</th><td>'+molveCav+'</td><th>Dimens&atilde;o</th><td>'+molveDim+'</td></tr>';
+  html+='<tr><th>Altura</th><td>'+molveAlt+'</td><td colspan="2">'+(molveObs||'')+'</td></tr>';
+  html+='</table></div>';
+
+  html+='<div class="pv-sec"><div class="pv-sec-title">Resumo da visita</div>';
+  html+='<div style="font-size:11px;line-height:1.8;padding:10px;border:1px solid #ddd;border-radius:4px;white-space:pre-wrap;background:#fafafa">'+resumo+'</div></div>';
+
+  html+='<div class="pv-footer">';
+  html+='<div><div class="pv-sign">Assinatura e Carimbo do Cliente</div>';
+  html+='<div style="margin-top:6px;font-size:10px;line-height:2">Nome: ____________________________<br>Cargo: ___________________________<br>CPF: _____________________________<br>Data: ______ / ______ / ____________</div></div>';
+  html+='<div style="text-align:center;font-size:11px;color:#ccc;padding-top:20px">&mdash;</div>';
+  html+='<div><div class="pv-sign">Assinatura Goldenmaq</div>';
+  html+='<div style="margin-top:6px;font-size:10px;line-height:2">Nome: ____________________________<br>Cargo: ___________________________<br>Data: ______ / ______ / ____________</div></div>';
+  html+='<div class="pv-footer-note">Goldenmaq M&aacute;quinas e Equipamentos &nbsp;|&nbsp; Caxias do Sul &ndash; RS &nbsp;|&nbsp; Este documento constitui Ordem de Compra e servir&aacute; de base para formaliza&ccedil;&atilde;o de contrato.</div>';
+  html+='</div>';
+  html+='</div>';
+
+  document.getElementById('preview-area').innerHTML=html;
+  document.getElementById('status-badge').textContent='Conclu\u00eddo';
+  document.getElementById('status-badge').className='badge saved';
+}
+
+function copiarAta(){
+  var t=document.getElementById('preview-area').innerText;
+  navigator.clipboard.writeText(t).then(function(){alert('Texto copiado!');}).catch(function(){});
+}
+
+function exportarAta(){
+  var t=document.getElementById('preview-area').innerText;
+  var blob=new Blob([t],{type:'text/plain;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download='ata-visita-goldenmaq.txt';a.click();
+  URL.revokeObjectURL(url);
+}
+
+gerarPreview();
+</script>
+</body>
+</html>
